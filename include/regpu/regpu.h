@@ -132,6 +132,12 @@ struct Host
     bool (*clearBeforeDraw)(uint64_t vs, uint64_t ps, uint32_t vsTag, uint32_t psTag, float colour[4]) = nullptr;
     // Optional: each frame the game finishes (VdSwap), on the renderer's thread.
     void (*onSwap)(uint64_t frame) = nullptr;
+    // Optional: the host's own debug overlay, e.g. an F3 FPS readout. Called once per
+    // frame on the renderer's thread (before the overlay is drawn); fill `lines`
+    // and return true to draw them over the presented frame (the same rendering
+    // path as the shader-compiler overlay, top-left corner). Return false to
+    // hide it. The host decides what to show; the renderer just draws the lines.
+    bool (*overlayLines)(std::vector<std::string>& lines) = nullptr;
     // Optional: a character typed into the game window (WM_CHAR), e.g. for cheat codes.
     void (*onChar)(wchar_t c) = nullptr;
     // Optional diagnostics: log every host thread's stack (a wait that looks hung); the calling

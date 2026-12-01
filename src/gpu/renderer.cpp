@@ -7400,6 +7400,9 @@ struct Overlay
 
 bool OverlayWanted(std::vector<std::string>& lines)
 {
+    // The host's own overlay (e.g. an F3 readout) wins over the shader-compiler one.
+    if (regpu::GetHost().overlayLines && regpu::GetHost().overlayLines(lines))
+        return true;
     static LiveSwitch disabled("REGPU_NO_OVERLAY");
     if (disabled)
         return false;
